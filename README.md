@@ -37,7 +37,7 @@ adb shell am start -a android.intent.action.VIEW -d exp://127.0.0.1:8081 host.ex
 
 `npm test` passed all 11 content and session tests. `npx tsc --noEmit` passed.
 
-Both topics passed checks for changing a choice, correct and incorrect answers, repeated taps, progression, exit confirmation and retry on both platforms. Scores matched the submitted answers in zero, partial and perfect runs.
+Both topics were completed on both platforms. Checks covered correct and incorrect feedback and repeated taps in each topic. In *He or she?*, additional checks covered changing a selection, cancelling and confirming an exit, and retrying after scoring zero. Scores matched the answers in zero, partial and perfect runs.
 
 | Device | Additional checks |
 | --- | --- |
@@ -54,3 +54,5 @@ Both topics passed checks for changing a choice, correct and incorrect answers, 
 Typed local content keeps the prompts and explanations together. To add a two-choice topic, create a file in `src/exercise/content/` and register it in `topics.ts`. Both topics share the same screens and tests.
 
 A React reducer locks submitted answers and derives the score from completed responses. Progress lives in memory and resets on retry or app restart.
+
+See the [decision record](DECISIONS.md) for the learning goal, alternatives, use of AI and next steps.
