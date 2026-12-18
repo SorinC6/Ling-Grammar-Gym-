@@ -1,25 +1,36 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { Practice } from './src/exercise/Practice';
+import { TopicScreen } from './src/exercise/TopicScreen';
+import type { Topic } from './src/exercise/types';
+import { ReduceMotion, useReduceMotion } from './src/ui/Motion';
+import { colors } from './src/ui/theme';
 
 export default function App() {
+  const [topic, setTopic] = useState<Topic | null>(null);
+  const reduced = useReduceMotion();
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title} accessibilityRole="header">Grammar Gym</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <ReduceMotion.Provider value={reduced}>
+        <SafeAreaView style={styles.page}>
+          <View style={styles.content}>
+            {topic ? (
+              <Practice topic={topic} onExit={() => setTopic(null)} />
+            ) : (
+              <TopicScreen onStart={setTopic} />
+            )}
+          </View>
+        </SafeAreaView>
+      </ReduceMotion.Provider>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F8FAF9',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    color: '#087F78',
-    fontSize: 32,
-    fontWeight: '700',
-  },
+  page: { flex: 1, backgroundColor: colors.background },
+  content: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },
 });
